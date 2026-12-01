@@ -19,3 +19,27 @@ export function pathComponentCount(path: []u8): usize {
     while i < len(path) { if path[i] == 47 as u8 { count = count + 1 as usize } i = i + 1 as usize }
     return count
 }
+
+export function pathIsAbsolute(path: []u8): bool {
+    return len(path) > 0 as usize && (path[0] == 47 as u8 || path[0] == 92 as u8)
+}
+
+export function pathHasExtension(path: []u8): bool { return pathExtensionLen(path) > 0 as usize }
+
+export function pathExtensionLen(path: []u8): usize {
+    let base: usize = 0 as usize
+    let i: usize = 0 as usize
+    while i < len(path) { if path[i] == 47 as u8 || path[i] == 92 as u8 { base = i + 1 as usize } i = i + 1 as usize }
+    let dot: usize = len(path)
+    i = base
+    while i < len(path) { if path[i] == 46 as u8 { dot = i } i = i + 1 as usize }
+    if dot == len(path) || dot + 1 as usize >= len(path) { return 0 as usize }
+    return len(path) - dot - 1 as usize
+}
+
+export function pathCanonicalName(path: []u8, dst: []u8): usize {
+    if !pathRelativeSafe(path) || len(dst) < len(path) { return 0 as usize }
+    let i: usize = 0 as usize
+    while i < len(path) { if path[i] == 92 as u8 { dst[i] = 47 as u8 } else { dst[i] = path[i] } i = i + 1 as usize }
+    return len(path)
+}
