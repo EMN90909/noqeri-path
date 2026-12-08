@@ -1,4 +1,4 @@
-# Path
+# noqeri-path
 
 Canonical Noqeri ecosystem package for **Path manipulation**.
 
