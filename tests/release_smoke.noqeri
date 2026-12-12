@@ -1,0 +1,19 @@
+// SPDX-License-Identifier: Apache-2.0
+import "../src/path.noqeri"
+
+function require(ok: bool): void { if !ok { print("NOQERI_TEST_FAILURE") } }
+
+let a: [u8; 4]
+a[0 as usize] = 67 as u8 a[1 as usize] = 58 as u8 a[2 as usize] = 92 as u8 a[3 as usize] = 120 as u8
+require(pathIsAbsolute(slice(&a[0 as usize], 4 as usize)))
+require(!pathRelativeSafe(slice(&a[0 as usize], 4 as usize)))
+a[0 as usize] = 97 as u8 a[1 as usize] = 0 as u8
+require(!pathRelativeSafe(slice(&a[0 as usize], 2 as usize)))
+a[1 as usize] = 47 as u8 a[2 as usize] = 46 as u8 a[3 as usize] = 46 as u8
+require(!pathRelativeSafe(slice(&a[0 as usize], 4 as usize)))
+a[2 as usize] = 98 as u8 a[3 as usize] = 99 as u8
+require(pathRelativeSafe(slice(&a[0 as usize], 4 as usize)))
+require(pathComponentCount(slice(&a[0 as usize], 4 as usize)) == 2 as usize)
+a[1 as usize] = 92 as u8
+require(pathComponentCount(slice(&a[0 as usize], 4 as usize)) == 2 as usize)
+print("noqeri-path package tests: OK")
